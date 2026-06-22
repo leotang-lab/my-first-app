@@ -1,1 +1,436 @@
-Create a simple one-page website called index.html. It should have a big heading that says "My First App", a short paragraph that says "It works!", and a white background. Nothing else.
+<!DOCTYPE html>
+<!-- saved from url=(0219)file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Austin List</title>
+  <link href="./index_files/css2" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #faf9f7;
+      color: #1a1a1a;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: #bf4e0a;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .nav-cta {
+      background: #bf4e0a;
+      color: #fff !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 100px 24px 80px;
+      background: linear-gradient(180deg, #fff 0%, #faf9f7 100%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #fdeede;
+      color: #bf4e0a;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 span {
+      color: #bf4e0a;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: #555;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #bf4e0a;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: #1a1a1a;
+      padding: 15px 30px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 1.5px solid #ddd;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* HOW IT WORKS */
+    .how {
+      padding: 80px 24px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #bf4e0a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .how h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 56px;
+    }
+
+    .steps {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .step {
+      flex: 1;
+      min-width: 220px;
+      max-width: 260px;
+      text-align: center;
+    }
+
+    .step-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 15px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* LISTINGS */
+    .listings {
+      padding: 80px 24px;
+      background: #faf9f7;
+      text-align: center;
+    }
+
+    .listings h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 8px;
+    }
+
+    .listings > p {
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 48px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #eee;
+      padding: 28px;
+      text-align: left;
+      width: 300px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: #fdeede;
+      color: #bf4e0a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-neighborhood {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    .card-footer span {
+      font-weight: 500;
+    }
+
+    .card-hearts {
+      color: #bf4e0a;
+    }
+
+    /* SUBMIT CTA */
+    .submit-cta {
+      background: #bf4e0a;
+      color: #fff;
+      text-align: center;
+      padding: 80px 24px;
+    }
+
+    .submit-cta h2 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 14px;
+    }
+
+    .submit-cta p {
+      font-size: 18px;
+      opacity: 0.85;
+      margin-bottom: 36px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #bf4e0a;
+      padding: 15px 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1a1a1a;
+      color: #aaa;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 14px;
+    }
+
+    footer span {
+      color: #bf4e0a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">The Austin List</div>
+    <ul class="nav-links">
+      <li><a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html#">Browse</a></li>
+      <li><a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html#">Neighborhoods</a></li>
+      <li><a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html#">About</a></li>
+      <li><a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html#" class="nav-cta">Submit a Spot</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">🤘 Built by locals, for locals</div>
+    <h1>Discover <span>Austin's</span> best kept secrets</h1>
+    <p>No chains. No tourist traps. Just the real spots that make Austin worth exploring.</p>
+    <div class="hero-buttons">
+      <a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html#" class="btn-primary">Explore the list</a>
+      <a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html#" class="btn-secondary">Submit a spot</a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how">
+    <div class="section-label">How it works</div>
+    <h2>Simple. Community-driven. Local.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">🔍</div>
+        <h3>Discover spots</h3>
+        <p>Browse local gems by neighborhood, category, or vibe.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">📍</div>
+        <h3>Submit a place</h3>
+        <p>Know a hidden gem? Add it so others can find it too.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">❤️</div>
+        <h3>Support local</h3>
+        <p>Every visit helps a small Austin business thrive.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section class="listings">
+    <div class="section-label">Featured spots</div>
+    <h2>Gems worth your time</h2>
+    <p>Submitted by real Austinites who want to share the good stuff.</p>
+    <div class="cards">
+
+      <div class="card">
+        <span class="card-tag">☕ Coffee</span>
+        <h3>Epoch Coffee</h3>
+        <div class="card-neighborhood">📍 North Loop</div>
+        <p>Open 24/7, zero pretension. The kind of place you go at 2am to write or just exist. Cash only for a reason.</p>
+        <div class="card-footer">
+          <span>Submitted by @marta_atx</span>
+          <span class="card-hearts">♥ 142</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">🌮 Food</span>
+        <h3>Tamale House East</h3>
+        <div class="card-neighborhood">📍 East Austin</div>
+        <p>Tamales and breakfast tacos that have been feeding Austin since 1958. Get there early — they sell out.</p>
+        <div class="card-footer">
+          <span>Submitted by @jorge_tx</span>
+          <span class="card-hearts">♥ 289</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">🛍️ Shopping</span>
+        <h3>Monkey See Monkey Do</h3>
+        <div class="card-neighborhood">📍 South Congress</div>
+        <p>The most chaotic, wonderful junk shop in Austin. Vintage toys, oddities, and stuff you didn't know you needed.</p>
+        <div class="card-footer">
+          <span>Submitted by @weirdatx</span>
+          <span class="card-hearts">♥ 97</span>
+        </div>
+      </div>
+
+    </div>
+    <a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html#" class="btn-primary">See all spots</a>
+  </section>
+
+  <!-- SUBMIT CTA -->
+  <section class="submit-cta">
+    <h2>Know a hidden gem?</h2>
+    <p>Help fellow Austinites find the spots that make this city worth loving. Businesses and visitors welcome.</p>
+    <a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html#" class="btn-white">Submit a spot →</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with <span>♥</span> in Austin, TX &nbsp;·&nbsp; © 2026 The Austin List</p>
+  </footer>
+
+
+
+</body></html>
