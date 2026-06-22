@@ -9,228 +9,159 @@
   <script src="./map_files/leaflet.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: #faf9f7; color: #1a1a1a; height: 100vh; display: flex; flex-direction: column; }
+    body { font-family: 'Inter', sans-serif; background: #faf9f7; color: #1a1a1a; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
 
     /* NAV */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 32px;
-      background: #fff;
-      border-bottom: 1px solid #eee;
-      z-index: 1000;
-    }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: #fff; border-bottom: 1px solid #eee; z-index: 1000; }
     .logo { font-size: 18px; font-weight: 800; color: #bf4e0a; text-decoration: none; }
     .nav-links { display: flex; gap: 24px; list-style: none; }
     .nav-links a { text-decoration: none; color: #555; font-size: 14px; font-weight: 500; }
-    .nav-cta { background: #bf4e0a; color: #fff !important; padding: 8px 16px; border-radius: 8px; font-weight: 600 !important; }
+    .nav-cta { background: #bf4e0a; color: #fff !important; padding: 8px 16px; border-radius: 8px; font-weight: 600 !important; cursor: pointer; }
 
     /* LAYOUT */
-    .app {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-    }
+    .app { display: flex; flex: 1; overflow: hidden; position: relative; }
 
     /* SIDEBAR */
-    .sidebar {
-      width: 360px;
-      min-width: 360px;
-      background: #fff;
-      border-right: 1px solid #eee;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .sidebar-header {
-      padding: 20px;
-      border-bottom: 1px solid #eee;
-    }
-
-    .sidebar-header h2 {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .search-bar {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1.5px solid #eee;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: 'Inter', sans-serif;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
+    .sidebar { width: 360px; min-width: 360px; background: #fff; border-right: 1px solid #eee; display: flex; flex-direction: column; overflow: hidden; z-index: 100; }
+    .sidebar-header { padding: 20px; border-bottom: 1px solid #eee; }
+    .sidebar-header h2 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .search-bar { width: 100%; padding: 10px 14px; border: 1.5px solid #eee; border-radius: 8px; font-size: 14px; font-family: 'Inter', sans-serif; outline: none; margin-bottom: 12px; }
     .search-bar:focus { border-color: #bf4e0a; }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      padding: 6px 12px;
-      border-radius: 100px;
-      border: 1.5px solid #eee;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      background: #fff;
-      color: #555;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .filter-btn.active {
-      background: #bf4e0a;
-      color: #fff;
-      border-color: #bf4e0a;
-    }
-
-    .spots-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-    }
-
-    .spot-card {
-      padding: 16px;
-      border-radius: 12px;
-      border: 1.5px solid #eee;
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      background: #fff;
-    }
-
-    .spot-card:hover, .spot-card.active {
-      border-color: #bf4e0a;
-      box-shadow: 0 2px 12px rgba(191,78,10,0.1);
-    }
-
-    .spot-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 6px;
-    }
-
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { padding: 6px 12px; border-radius: 100px; border: 1.5px solid #eee; font-size: 12px; font-weight: 600; cursor: pointer; background: #fff; color: #555; font-family: 'Inter', sans-serif; }
+    .filter-btn.active { background: #bf4e0a; color: #fff; border-color: #bf4e0a; }
+    .spots-list { flex: 1; overflow-y: auto; padding: 12px; }
+    .spot-card { padding: 16px; border-radius: 12px; border: 1.5px solid #eee; margin-bottom: 10px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; background: #fff; }
+    .spot-card:hover, .spot-card.active { border-color: #bf4e0a; box-shadow: 0 2px 12px rgba(191,78,10,0.1); }
+    .spot-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
     .spot-name { font-size: 15px; font-weight: 700; }
-    .spot-tag {
-      font-size: 11px;
-      font-weight: 600;
-      background: #fdeede;
-      color: #bf4e0a;
-      padding: 3px 8px;
-      border-radius: 100px;
-    }
-
-    .spot-neighborhood {
-      font-size: 12px;
-      color: #999;
-      margin-bottom: 6px;
-    }
-
-    .spot-desc {
-      font-size: 13px;
-      color: #555;
-      line-height: 1.5;
-      margin-bottom: 10px;
-    }
-
-    .spot-meta {
-      display: flex;
-      gap: 16px;
-      font-size: 12px;
-      color: #aaa;
-    }
-
+    .spot-tag { font-size: 11px; font-weight: 600; background: #fdeede; color: #bf4e0a; padding: 3px 8px; border-radius: 100px; }
+    .spot-neighborhood { font-size: 12px; color: #999; margin-bottom: 6px; }
+    .spot-desc { font-size: 13px; color: #555; line-height: 1.5; margin-bottom: 10px; }
+    .spot-meta { display: flex; gap: 16px; font-size: 12px; }
     .spot-rating { color: #f59e0b; font-weight: 600; }
     .spot-reviews { color: #aaa; }
 
     /* MAP */
-    #map {
-      flex: 1;
-    }
+    #map { flex: 1; }
 
-    /* CUSTOM POPUP */
-    .leaflet-popup-content-wrapper {
-      border-radius: 12px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-      padding: 0;
-      overflow: hidden;
-    }
+    /* POPUP */
+    .leaflet-popup-content-wrapper { border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.15); padding: 0; overflow: hidden; }
+    .leaflet-popup-content { margin: 0; width: 240px !important; }
+    .popup-inner { padding: 16px; }
+    .popup-tag { font-size: 11px; font-weight: 600; background: #fdeede; color: #bf4e0a; padding: 3px 8px; border-radius: 100px; display: inline-block; margin-bottom: 8px; font-family: 'Inter', sans-serif; }
+    .popup-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; font-family: 'Inter', sans-serif; }
+    .popup-neighborhood { font-size: 12px; color: #999; margin-bottom: 8px; font-family: 'Inter', sans-serif; }
+    .popup-desc { font-size: 13px; color: #555; line-height: 1.5; margin-bottom: 12px; font-family: 'Inter', sans-serif; }
+    .popup-rating { font-size: 13px; font-weight: 600; color: #f59e0b; margin-bottom: 12px; font-family: 'Inter', sans-serif; }
+    .popup-btn { display: block; background: #bf4e0a; color: #fff; text-align: center; padding: 10px; font-size: 13px; font-weight: 600; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; border: none; width: 100%; }
 
-    .leaflet-popup-content {
-      margin: 0;
-      width: 240px !important;
+    /* ── FULL LISTING PANEL ── */
+    .listing-panel {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      width: 480px;
+      background: #fff;
+      z-index: 500;
+      overflow-y: auto;
+      box-shadow: -4px 0 32px rgba(0,0,0,0.15);
+      transform: translateX(100%);
+      transition: transform 0.35s ease;
     }
+    .listing-panel.open { transform: translateX(0); }
 
-    .popup-inner {
-      padding: 16px;
+    .listing-photo {
+      width: 100%; height: 260px;
+      background-size: cover; background-position: center;
+      position: relative;
     }
-
-    .popup-tag {
-      font-size: 11px;
-      font-weight: 600;
-      background: #fdeede;
-      color: #bf4e0a;
-      padding: 3px 8px;
-      border-radius: 100px;
-      display: inline-block;
-      margin-bottom: 8px;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .popup-name {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .popup-neighborhood {
-      font-size: 12px;
-      color: #999;
-      margin-bottom: 8px;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .popup-desc {
-      font-size: 13px;
-      color: #555;
-      line-height: 1.5;
-      margin-bottom: 12px;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .popup-rating {
-      font-size: 13px;
-      font-weight: 600;
-      color: #f59e0b;
-      margin-bottom: 12px;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .popup-btn {
-      display: block;
-      background: #bf4e0a;
+    .listing-back {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
       color: #fff;
-      text-align: center;
-      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
       font-size: 13px;
       font-weight: 600;
-      border-radius: 8px;
       cursor: pointer;
       font-family: 'Inter', sans-serif;
-      border: none;
-      width: 100%;
+      display: flex; align-items: center; gap: 6px;
     }
+    .listing-body { padding: 28px; }
+    .listing-tag { font-size: 12px; font-weight: 600; background: #fdeede; color: #bf4e0a; padding: 4px 10px; border-radius: 100px; display: inline-block; margin-bottom: 12px; }
+    .listing-name { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .listing-neighborhood { font-size: 14px; color: #999; margin-bottom: 16px; }
+    .listing-rating-row { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+    .listing-stars { font-size: 20px; font-weight: 800; color: #f59e0b; }
+    .listing-review-count { font-size: 13px; color: #aaa; }
+    .listing-section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #aaa; margin-bottom: 8px; margin-top: 20px; }
+    .listing-desc { font-size: 15px; color: #333; line-height: 1.7; margin-bottom: 4px; }
+    .listing-detail-row { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #444; margin-bottom: 8px; }
+    .listing-detail-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .listing-tip { background: #fdf0e6; border-left: 3px solid #bf4e0a; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 14px; color: #555; line-height: 1.6; margin-top: 8px; }
+    .listing-reviews { margin-top: 8px; }
+    .review { border: 1px solid #eee; border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+    .review-top { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .review-author { font-size: 13px; font-weight: 700; }
+    .review-stars { font-size: 12px; color: #f59e0b; }
+    .review-text { font-size: 13px; color: #555; line-height: 1.5; }
+
+    /* ── SUBMIT MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      width: 500px;
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 36px;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.25s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-close { position: absolute; top: 20px; right: 20px; background: #f5f5f5; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .modal h2 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .modal > p { font-size: 14px; color: #777; margin-bottom: 24px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #333; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid #eee; border-radius: 8px;
+      font-size: 14px; font-family: 'Inter', sans-serif;
+      outline: none; color: #1a1a1a;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #bf4e0a; }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-row { display: flex; gap: 12px; }
+    .form-row .form-group { flex: 1; }
+    .submit-btn { width: 100%; background: #bf4e0a; color: #fff; border: none; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; margin-top: 4px; transition: background 0.2s; }
+    .submit-btn:hover { background: #a8430a; }
+
+    /* THANK YOU SCREEN */
+    .thankyou { display: none; text-align: center; padding: 20px 0; }
+    .thankyou-icon { font-size: 56px; margin-bottom: 16px; }
+    .thankyou h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+    .thankyou p { font-size: 15px; color: #666; line-height: 1.6; margin-bottom: 28px; }
+    .thankyou-btn { display: inline-block; background: #bf4e0a; color: #fff; padding: 13px 28px; border-radius: 10px; font-size: 15px; font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -241,13 +172,11 @@
       <li><a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/map.html">Browse</a></li>
       <li><a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/map.html#">Neighborhoods</a></li>
       <li><a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/map.html#">About</a></li>
-      <li><a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/map.html#" class="nav-cta">Submit a Spot</a></li>
+      <li><a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/map.html#" class="nav-cta" id="openSubmit">Submit a Spot</a></li>
     </ul>
   </nav>
 
   <div class="app">
-
-    <!-- SIDEBAR -->
     <div class="sidebar">
       <div class="sidebar-header">
         <h2>Austin Gems</h2>
@@ -278,7 +207,7 @@
             <div class="spot-tag">🌮 Food</div>
           </div>
           <div class="spot-neighborhood">📍 East Austin</div>
-          <div class="spot-desc">Tamales and breakfast tacos that have been feeding Austin since 1958. Get there early.</div>
+          <div class="spot-desc">Tamales and breakfast tacos that have been feeding Austin since 1958.</div>
           <div class="spot-meta">
             <span class="spot-rating">★ 4.9</span>
             <span class="spot-reviews">289 reviews</span>
@@ -341,215 +270,253 @@
         </div></div>
     </div>
 
-    <!-- MAP -->
-    <div id="map" class="leaflet-container leaflet-touch leaflet-retina leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 18; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./map_files/3372.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(215px, 114px, 0px); opacity: 1;"><img alt="" src="./map_files/3372(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(471px, 114px, 0px); opacity: 1;"><img alt="" src="./map_files/3373.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(215px, 370px, 0px); opacity: 1;"><img alt="" src="./map_files/3373(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(471px, 370px, 0px); opacity: 1;"><img alt="" src="./map_files/3371.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(215px, -142px, 0px); opacity: 1;"><img alt="" src="./map_files/3371(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(471px, -142px, 0px); opacity: 1;"><img alt="" src="./map_files/3372(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-41px, 114px, 0px); opacity: 1;"><img alt="" src="./map_files/3372(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(727px, 114px, 0px); opacity: 1;"><img alt="" src="./map_files/3373(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-41px, 370px, 0px); opacity: 1;"><img alt="" src="./map_files/3373(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(727px, 370px, 0px); opacity: 1;"><img alt="" src="./map_files/3374.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(215px, 626px, 0px); opacity: 1;"><img alt="" src="./map_files/3374(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(471px, 626px, 0px); opacity: 1;"><img alt="" src="./map_files/3371(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-41px, -142px, 0px); opacity: 1;"><img alt="" src="./map_files/3371(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(727px, -142px, 0px); opacity: 1;"><img alt="" src="./map_files/3374(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-41px, 626px, 0px); opacity: 1;"><img alt="" src="./map_files/3374(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(727px, 626px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"></div><div class="leaflet-pane leaflet-shadow-pane"></div><div class="leaflet-pane leaflet-marker-pane"><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(534px, -30px, 0px); z-index: -30;"><div style="
-          background: #bf4e0a;
-          color: white;
-          border-radius: 50% 50% 50% 0;
-          transform: rotate(-45deg);
-          width: 36px;
-          height: 36px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-          font-size: 16px;
-        "><span style="transform: rotate(45deg)">☕</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(571px, 354px, 0px); z-index: 354;"><div style="
-          background: #bf4e0a;
-          color: white;
-          border-radius: 50% 50% 50% 0;
-          transform: rotate(-45deg);
-          width: 36px;
-          height: 36px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-          font-size: 16px;
-        "><span style="transform: rotate(45deg)">🌮</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(378px, 463px, 0px); z-index: 463;"><div style="
-          background: #bf4e0a;
-          color: white;
-          border-radius: 50% 50% 50% 0;
-          transform: rotate(-45deg);
-          width: 36px;
-          height: 36px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-          font-size: 16px;
-        "><span style="transform: rotate(45deg)">🛍️</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(436px, 163px, 0px); z-index: 163;"><div style="
-          background: #bf4e0a;
-          color: white;
-          border-radius: 50% 50% 50% 0;
-          transform: rotate(-45deg);
-          width: 36px;
-          height: 36px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-          font-size: 16px;
-        "><span style="transform: rotate(45deg)">🎸</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(612px, 391px, 0px); z-index: 391;"><div style="
-          background: #bf4e0a;
-          color: white;
-          border-radius: 50% 50% 50% 0;
-          transform: rotate(-45deg);
-          width: 36px;
-          height: 36px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-          font-size: 16px;
-        "><span style="transform: rotate(45deg)">🌮</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(556px, 316px, 0px); z-index: 316;"><div style="
-          background: #bf4e0a;
-          color: white;
-          border-radius: 50% 50% 50% 0;
-          transform: rotate(-45deg);
-          width: 36px;
-          height: 36px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-          font-size: 16px;
-        "><span style="transform: rotate(45deg)">☕</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(386px, 430px, 0px); z-index: 430;"><div style="
-          background: #bf4e0a;
-          color: white;
-          border-radius: 50% 50% 50% 0;
-          transform: rotate(-45deg);
-          width: 36px;
-          height: 36px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-          font-size: 16px;
-        "><span style="transform: rotate(45deg)">🍺</span></div></div></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(479181px, 863433px, 0px) scale(4096);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"><div class="leaflet-control-zoom leaflet-bar leaflet-control"><a class="leaflet-control-zoom-in" href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/map.html#" title="Zoom in" role="button" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></a><a class="leaflet-control-zoom-out" href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/map.html#" title="Zoom out" role="button" aria-label="Zoom out" aria-disabled="false"><span aria-hidden="true">−</span></a></div></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a> <span aria-hidden="true">|</span> © OpenStreetMap contributors</div></div></div></div>
+    <div id="map" class="leaflet-container leaflet-touch leaflet-retina leaflet-fade-anim leaflet-grab leaflet-touch-drag leaflet-touch-zoom" tabindex="0" style="position: relative;"><div class="leaflet-pane leaflet-map-pane" style="transform: translate3d(0px, 0px, 0px);"><div class="leaflet-pane leaflet-tile-pane"><div class="leaflet-layer " style="z-index: 1; opacity: 1;"><div class="leaflet-tile-container leaflet-zoom-animated" style="z-index: 18; transform: translate3d(0px, 0px, 0px) scale(1);"><img alt="" src="./map_files/3372.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(215px, 114px, 0px); opacity: 1;"><img alt="" src="./map_files/3372(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(471px, 114px, 0px); opacity: 1;"><img alt="" src="./map_files/3373.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(215px, 370px, 0px); opacity: 1;"><img alt="" src="./map_files/3373(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(471px, 370px, 0px); opacity: 1;"><img alt="" src="./map_files/3371.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(215px, -142px, 0px); opacity: 1;"><img alt="" src="./map_files/3371(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(471px, -142px, 0px); opacity: 1;"><img alt="" src="./map_files/3372(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-41px, 114px, 0px); opacity: 1;"><img alt="" src="./map_files/3372(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(727px, 114px, 0px); opacity: 1;"><img alt="" src="./map_files/3373(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-41px, 370px, 0px); opacity: 1;"><img alt="" src="./map_files/3373(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(727px, 370px, 0px); opacity: 1;"><img alt="" src="./map_files/3374.png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(215px, 626px, 0px); opacity: 1;"><img alt="" src="./map_files/3374(1).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(471px, 626px, 0px); opacity: 1;"><img alt="" src="./map_files/3371(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-41px, -142px, 0px); opacity: 1;"><img alt="" src="./map_files/3371(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(727px, -142px, 0px); opacity: 1;"><img alt="" src="./map_files/3374(2).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(-41px, 626px, 0px); opacity: 1;"><img alt="" src="./map_files/3374(3).png" class="leaflet-tile leaflet-tile-loaded" style="width: 256px; height: 256px; transform: translate3d(727px, 626px, 0px); opacity: 1;"></div></div></div><div class="leaflet-pane leaflet-overlay-pane"></div><div class="leaflet-pane leaflet-shadow-pane"></div><div class="leaflet-pane leaflet-marker-pane"><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(534px, -30px, 0px); z-index: -30;"><div style="background:#bf4e0a;color:white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.25);font-size:16px"><span style="transform:rotate(45deg)">☕</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(571px, 354px, 0px); z-index: 354;"><div style="background:#bf4e0a;color:white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.25);font-size:16px"><span style="transform:rotate(45deg)">🌮</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(378px, 463px, 0px); z-index: 463;"><div style="background:#bf4e0a;color:white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.25);font-size:16px"><span style="transform:rotate(45deg)">🛍️</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(436px, 163px, 0px); z-index: 163;"><div style="background:#bf4e0a;color:white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.25);font-size:16px"><span style="transform:rotate(45deg)">🎸</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(612px, 391px, 0px); z-index: 391;"><div style="background:#bf4e0a;color:white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.25);font-size:16px"><span style="transform:rotate(45deg)">🌮</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(556px, 316px, 0px); z-index: 316;"><div style="background:#bf4e0a;color:white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.25);font-size:16px"><span style="transform:rotate(45deg)">☕</span></div></div><div class="leaflet-marker-icon leaflet-zoom-animated leaflet-interactive" tabindex="0" role="button" style="margin-left: -18px; margin-top: -36px; width: 36px; height: 36px; transform: translate3d(386px, 430px, 0px); z-index: 430;"><div style="background:#bf4e0a;color:white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.25);font-size:16px"><span style="transform:rotate(45deg)">🍺</span></div></div></div><div class="leaflet-pane leaflet-tooltip-pane"></div><div class="leaflet-pane leaflet-popup-pane"></div><div class="leaflet-proxy leaflet-zoom-animated" style="transform: translate3d(479181px, 863433px, 0px) scale(4096);"></div></div><div class="leaflet-control-container"><div class="leaflet-top leaflet-left"><div class="leaflet-control-zoom leaflet-bar leaflet-control"><a class="leaflet-control-zoom-in" href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/map.html#" title="Zoom in" role="button" aria-label="Zoom in" aria-disabled="false"><span aria-hidden="true">+</span></a><a class="leaflet-control-zoom-out" href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/map.html#" title="Zoom out" role="button" aria-label="Zoom out" aria-disabled="false"><span aria-hidden="true">−</span></a></div></div><div class="leaflet-top leaflet-right"></div><div class="leaflet-bottom leaflet-left"></div><div class="leaflet-bottom leaflet-right"><div class="leaflet-control-attribution leaflet-control"><a href="https://leafletjs.com/" title="A JavaScript library for interactive maps"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag"><path fill="#4C7BE1" d="M0 0h12v4H0z"></path><path fill="#FFD500" d="M0 4h12v3H0z"></path><path fill="#E0BC00" d="M0 7h12v1H0z"></path></svg> Leaflet</a> <span aria-hidden="true">|</span> © OpenStreetMap contributors</div></div></div></div>
 
+    <!-- FULL LISTING PANEL -->
+    <div class="listing-panel" id="listingPanel">
+      <div class="listing-photo" id="listingPhoto">
+        <button class="listing-back" onclick="closePanel()">← Back to map</button>
+      </div>
+      <div class="listing-body">
+        <div class="listing-tag" id="listingTag"></div>
+        <div class="listing-name" id="listingName"></div>
+        <div class="listing-neighborhood" id="listingNeighborhood"></div>
+        <div class="listing-rating-row">
+          <div class="listing-stars" id="listingStars"></div>
+          <div class="listing-review-count" id="listingReviewCount"></div>
+        </div>
+        <div class="listing-section-title">About</div>
+        <div class="listing-desc" id="listingDesc"></div>
+        <div class="listing-section-title">Details</div>
+        <div class="listing-detail-row"><span class="listing-detail-icon">📍</span><span id="listingAddress"></span></div>
+        <div class="listing-detail-row"><span class="listing-detail-icon">🕐</span><span id="listingHours"></span></div>
+        <div class="listing-section-title">Local tip</div>
+        <div class="listing-tip" id="listingTip"></div>
+        <div class="listing-section-title">Reviews</div>
+        <div class="listing-reviews" id="listingReviews"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT MODAL -->
+  <div class="modal-overlay" id="submitModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+
+      <!-- FORM -->
+      <div id="formView">
+        <h2>Submit a spot</h2>
+        <p>Know a hidden gem? Tell us about it and we'll review your submission.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Place name *</label>
+            <input type="text" placeholder="e.g. Epoch Coffee">
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select>
+              <option value="">Select...</option>
+              <option>☕ Coffee</option>
+              <option>🌮 Food</option>
+              <option>🍺 Bar</option>
+              <option>🛍️ Shopping</option>
+              <option>🎸 Music / Live Music</option>
+              <option>🌿 Outdoors</option>
+              <option>💆 Wellness</option>
+              <option>🎨 Art / Culture</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Neighborhood *</label>
+            <input type="text" placeholder="e.g. East Austin">
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" placeholder="Optional">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Why is this place a gem? *</label>
+          <textarea placeholder="Tell us what makes this spot special. What should people order? When&#39;s the best time to go?"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Local tip</label>
+          <textarea placeholder="Any insider knowledge? e.g. &#39;Get there before 9am or you&#39;ll wait an hour&#39;" style="min-height:64px"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Your name or handle</label>
+          <input type="text" placeholder="e.g. @marta_atx (optional)">
+        </div>
+        <button class="submit-btn" onclick="submitForm()">Submit my spot →</button>
+      </div>
+
+      <!-- THANK YOU -->
+      <div class="thankyou" id="thankyouView">
+        <div class="thankyou-icon">🙌</div>
+        <h2>Thank you!</h2>
+        <p>Your submission is under review. If it looks good, it'll show up on The Austin List within a few days.</p>
+        <a href="file:///Users/shadow/Library/Application%20Support/Claude/local-agent-mode-sessions/3992827b-8032-478c-a33a-49d41da427bb/a66a35d9-8c77-47e7-b2c8-8b54c8bfc05f/local_44e7801e-935a-43f3-a3ce-6201381de856/outputs/index.html" class="thankyou-btn">Back to homepage</a>
+      </div>
+    </div>
   </div>
 
   <script>
     const spots = [
       {
-        id: 1,
-        name: "Epoch Coffee",
-        tag: "Coffee",
-        emoji: "☕",
+        id: 1, name: "Epoch Coffee", tag: "Coffee", emoji: "☕",
         neighborhood: "North Loop",
         desc: "Open 24/7, zero pretension. The kind of place you go at 2am to write or just exist.",
-        rating: 4.8,
-        reviews: 142,
-        lat: 30.3183,
-        lng: -97.7235
+        longDesc: "Epoch Coffee is Austin's most beloved 24-hour coffee shop. No corporate vibes, no rush — just great coffee, mismatched furniture, and a crowd that ranges from UT students to night-shift workers to insomniacs who just needed somewhere to be. It's been a North Loop institution for years and shows no signs of changing.",
+        address: "221 W North Loop Blvd, Austin, TX 78751",
+        hours: "Open 24 hours, 7 days a week",
+        tip: "Go between midnight and 6am for the most peaceful experience. The espresso is solid but the drip coffee is what regulars order.",
+        rating: 4.8, reviews: 142,
+        photo: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=80",
+        lat: 30.3183, lng: -97.7235,
+        reviewList: [
+          { author: "@marta_atx", stars: 5, text: "My favorite 3am spot in the whole city. Never once felt like they wanted me to leave." },
+          { author: "@coffeefiend", stars: 5, text: "Best people-watching in Austin. Come for the coffee, stay for four hours." }
+        ]
       },
       {
-        id: 2,
-        name: "Tamale House East",
-        tag: "Food",
-        emoji: "🌮",
+        id: 2, name: "Tamale House East", tag: "Food", emoji: "🌮",
         neighborhood: "East Austin",
-        desc: "Tamales and breakfast tacos that have been feeding Austin since 1958. Get there early.",
-        rating: 4.9,
-        reviews: 289,
-        lat: 30.2614,
-        lng: -97.7172
+        desc: "Tamales and breakfast tacos that have been feeding Austin since 1958.",
+        longDesc: "A true Austin original. The Garcia family has been making tamales and breakfast tacos on this corner since 1958 — long before East Austin was cool. The menu is simple, the prices are fair, and the line is always worth it. This is the real deal.",
+        address: "1707 E 6th St, Austin, TX 78702",
+        hours: "Mon–Sat 7am–3pm, Sun 8am–2pm",
+        tip: "Get there before 8:30am or expect a wait. The bean and cheese taco is underrated — don't sleep on it.",
+        rating: 4.9, reviews: 289,
+        photo: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=80",
+        lat: 30.2614, lng: -97.7172,
+        reviewList: [
+          { author: "@jorge_tx", stars: 5, text: "Been coming here since I was a kid. Nothing has changed and that's exactly the point." },
+          { author: "@tacolife", stars: 5, text: "The potato egg and cheese taco changed my life. I'm not exaggerating." }
+        ]
       },
       {
-        id: 3,
-        name: "Monkey See Monkey Do",
-        tag: "Shopping",
-        emoji: "🛍️",
+        id: 3, name: "Monkey See Monkey Do", tag: "Shopping", emoji: "🛍️",
         neighborhood: "South Congress",
         desc: "The most chaotic, wonderful junk shop in Austin. Vintage toys, oddities, and stuff you didn't know you needed.",
-        rating: 4.7,
-        reviews: 97,
-        lat: 30.2453,
-        lng: -97.7503
+        longDesc: "Part junk shop, part treasure chest. Monkey See Monkey Do is one of those places you walk into for five minutes and leave an hour later with something completely unexpected. Vintage toys, old signs, oddities, kitsch, and genuine antiques all live together in glorious chaos.",
+        address: "1610 S Congress Ave, Austin, TX 78704",
+        hours: "Daily 11am–7pm",
+        tip: "Check the back room — that's where the real finds are. Bring cash, they prefer it.",
+        rating: 4.7, reviews: 97,
+        photo: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=900&q=80",
+        lat: 30.2453, lng: -97.7503,
+        reviewList: [
+          { author: "@weirdatx", stars: 5, text: "Found a 1970s lunchbox and a taxidermied squirrel on the same visit. 10/10." },
+          { author: "@southcongress_locals", stars: 4, text: "A must-stop on SoCo. Just give yourself more time than you think you need." }
+        ]
       },
       {
-        id: 4,
-        name: "Hole in the Wall",
-        tag: "Music",
-        emoji: "🎸",
+        id: 4, name: "Hole in the Wall", tag: "Music", emoji: "🎸",
         neighborhood: "Drag / UT Area",
         desc: "Tiny dive bar with live music every night. A true Austin institution since 1974.",
-        rating: 4.6,
-        reviews: 203,
-        lat: 30.2897,
-        lng: -97.7404
+        longDesc: "The Hole in the Wall has been hosting live music on the Drag since 1974. It's small, it's loud, it smells like a dive bar should, and the acts that play here range from local legends to bands you'll brag about seeing before they were famous. Pure Austin.",
+        address: "2538 Guadalupe St, Austin, TX 78705",
+        hours: "Daily 3pm–2am, live music most nights from 9pm",
+        tip: "No cover most nights. Get there early to grab a spot near the stage — it fills up fast on weekends.",
+        rating: 4.6, reviews: 203,
+        photo: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900&q=80",
+        lat: 30.2897, lng: -97.7404,
+        reviewList: [
+          { author: "@livemusic_atx", stars: 5, text: "Saw a band here that went on to headline ACL two years later. This city is something else." },
+          { author: "@dragstrip", stars: 4, text: "Cheap beer, great music, zero pretension. Exactly what Austin needs more of." }
+        ]
       },
       {
-        id: 5,
-        name: "Juan in a Million",
-        tag: "Food",
-        emoji: "🌮",
+        id: 5, name: "Juan in a Million", tag: "Food", emoji: "🌮",
         neighborhood: "East Cesar Chavez",
         desc: "Home of the Don Juan taco — four eggs, potato, bacon, and cheese. A rite of passage.",
-        rating: 4.9,
-        reviews: 412,
-        lat: 30.2560,
-        lng: -97.7101
+        longDesc: "Juan in a Million is a rite of passage for anyone who lives in Austin. The Don Juan taco — stuffed with four eggs, potatoes, bacon, and cheese — is the stuff of legend. The restaurant is bright, welcoming, and always packed. Juan Meza himself is often there to greet you.",
+        address: "2300 Cesar Chavez St, Austin, TX 78702",
+        hours: "Daily 7am–3pm",
+        tip: "The Don Juan taco is massive — one is usually enough for most people. Order it with their salsa verde.",
+        rating: 4.9, reviews: 412,
+        photo: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=900&q=80",
+        lat: 30.2560, lng: -97.7101,
+        reviewList: [
+          { author: "@eastside_eater", stars: 5, text: "The Don Juan is not a taco. It's an experience. Come hungry." },
+          { author: "@brunchclub_atx", stars: 5, text: "Juan himself was behind the counter. This place has so much soul." }
+        ]
       },
       {
-        id: 6,
-        name: "Wright Bros. Brew & Brew",
-        tag: "Coffee",
-        emoji: "☕",
+        id: 6, name: "Wright Bros. Brew & Brew", tag: "Coffee", emoji: "☕",
         neighborhood: "East Austin",
         desc: "Coffee in the morning, craft beer at night. Same spot, same great vibe all day.",
-        rating: 4.7,
-        reviews: 176,
-        lat: 30.2671,
-        lng: -97.7198
+        longDesc: "Wright Bros. does something simple and brilliant: great coffee during the day, craft beer at night, in the same room with the same relaxed energy. The space is warm and well-designed, the staff knows their stuff, and it works perfectly for working mornings or leisurely evenings.",
+        address: "500 San Marcos St, Austin, TX 78702",
+        hours: "Mon–Fri 7am–11pm, Sat–Sun 8am–11pm",
+        tip: "The afternoon lull around 3pm is the perfect time to grab a seat. Great natural light from the windows.",
+        rating: 4.7, reviews: 176,
+        photo: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=80",
+        lat: 30.2671, lng: -97.7198,
+        reviewList: [
+          { author: "@remoteWork_atx", stars: 5, text: "My go-to for working. Coffee before noon, beer after 5. Perfect setup." },
+          { author: "@eastaustin_eats", stars: 4, text: "Love that the vibe doesn't change from morning to night." }
+        ]
       },
       {
-        id: 7,
-        name: "Lovejoy's Tap Room",
-        tag: "Bar",
-        emoji: "🍺",
+        id: 7, name: "Lovejoy's Tap Room", tag: "Bar", emoji: "🍺",
         neighborhood: "South Congress",
         desc: "Cozy neighborhood bar with a huge beer selection and a no-nonsense attitude.",
-        rating: 4.5,
-        reviews: 88,
-        lat: 30.2501,
-        lng: -97.7489
+        longDesc: "Lovejoy's is a proper neighborhood bar — no gimmicks, no themed nights, just a genuinely good beer selection and a crowd that's happy to be there. The tap list rotates frequently with Texas craft beers, and the space feels lived-in in the best way.",
+        address: "604 Neches St, Austin, TX 78701",
+        hours: "Mon–Thu 4pm–midnight, Fri 3pm–2am, Sat–Sun 1pm–2am",
+        tip: "Ask what's new on tap — they rotate often and the bartenders love talking beer.",
+        rating: 4.5, reviews: 88,
+        photo: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=900&q=80",
+        lat: 30.2501, lng: -97.7489,
+        reviewList: [
+          { author: "@craftbeer_tx", stars: 5, text: "Finally a bar where I can always find something interesting on tap. Staff is great." },
+          { author: "@socongress_nights", stars: 4, text: "Unpretentious and comfortable. My kind of place." }
+        ]
       }
     ];
 
-    // Init map centered on Austin
     const map = L.map('map').setView([30.2672, -97.7431], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors' }).addTo(map);
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap contributors'
-    }).addTo(map);
-
-    // Custom marker icon
     function makeIcon(emoji) {
       return L.divIcon({
         className: '',
-        html: `<div style="
-          background: #bf4e0a;
-          color: white;
-          border-radius: 50% 50% 50% 0;
-          transform: rotate(-45deg);
-          width: 36px;
-          height: 36px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-          font-size: 16px;
-        "><span style="transform: rotate(45deg)">${emoji}</span></div>`,
-        iconSize: [36, 36],
-        iconAnchor: [18, 36],
-        popupAnchor: [0, -40]
+        html: `<div style="background:#bf4e0a;color:white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.25);font-size:16px"><span style="transform:rotate(45deg)">${emoji}</span></div>`,
+        iconSize: [36,36], iconAnchor: [18,36], popupAnchor: [0,-40]
       });
     }
 
     let markers = {};
-    let activeCard = null;
+
+    function openListing(spot) {
+      document.getElementById('listingPhoto').style.backgroundImage = `url('${spot.photo}')`;
+      document.getElementById('listingTag').textContent = `${spot.emoji} ${spot.tag}`;
+      document.getElementById('listingName').textContent = spot.name;
+      document.getElementById('listingNeighborhood').textContent = `📍 ${spot.neighborhood}`;
+      document.getElementById('listingStars').textContent = `★ ${spot.rating}`;
+      document.getElementById('listingReviewCount').textContent = `${spot.reviews} reviews`;
+      document.getElementById('listingDesc').textContent = spot.longDesc;
+      document.getElementById('listingAddress').textContent = spot.address;
+      document.getElementById('listingHours').textContent = spot.hours;
+      document.getElementById('listingTip').textContent = spot.tip;
+      document.getElementById('listingReviews').innerHTML = spot.reviewList.map(r => `
+        <div class="review">
+          <div class="review-top">
+            <span class="review-author">${r.author}</span>
+            <span class="review-stars">${'★'.repeat(r.stars)}</span>
+          </div>
+          <div class="review-text">${r.text}</div>
+        </div>
+      `).join('');
+      document.getElementById('listingPanel').classList.add('open');
+    }
+
+    function closePanel() {
+      document.getElementById('listingPanel').classList.remove('open');
+    }
 
     function renderSidebar(list) {
       const container = document.getElementById('spotsList');
@@ -576,20 +543,15 @@
     }
 
     function selectSpot(spot) {
-      // Highlight card
       document.querySelectorAll('.spot-card').forEach(c => c.classList.remove('active'));
       const card = document.getElementById(`card-${spot.id}`);
       if (card) { card.classList.add('active'); card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
-
-      // Open marker popup and fly to it
       map.flyTo([spot.lat, spot.lng], 15, { duration: 0.8 });
       setTimeout(() => markers[spot.id].openPopup(), 500);
     }
 
-    // Add markers
     spots.forEach(spot => {
       const marker = L.marker([spot.lat, spot.lng], { icon: makeIcon(spot.emoji) }).addTo(map);
-
       marker.bindPopup(`
         <div class="popup-inner">
           <div class="popup-tag">${spot.emoji} ${spot.tag}</div>
@@ -597,20 +559,17 @@
           <div class="popup-neighborhood">📍 ${spot.neighborhood}</div>
           <div class="popup-desc">${spot.desc}</div>
           <div class="popup-rating">★ ${spot.rating} &nbsp;·&nbsp; <span style="color:#aaa;font-weight:400">${spot.reviews} reviews</span></div>
-          <button class="popup-btn">See full listing →</button>
+          <button class="popup-btn" onclick="openListing(spots.find(s=>s.id===${spot.id}))">See full listing →</button>
         </div>
       `);
-
       marker.on('click', () => {
         document.querySelectorAll('.spot-card').forEach(c => c.classList.remove('active'));
         const card = document.getElementById(`card-${spot.id}`);
         if (card) { card.classList.add('active'); card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
       });
-
       markers[spot.id] = marker;
     });
 
-    // Filter
     let currentFilter = 'all';
     function filterSpots(tag, btn) {
       currentFilter = tag;
@@ -618,7 +577,6 @@
       btn.classList.add('active');
       applyFilters();
     }
-
     function applyFilters() {
       const query = document.getElementById('searchInput').value.toLowerCase();
       const filtered = spots.filter(s => {
@@ -628,11 +586,28 @@
       });
       renderSidebar(filtered);
     }
-
     document.getElementById('searchInput').addEventListener('input', applyFilters);
-
-    // Initial render
     renderSidebar(spots);
+
+    // Submit modal
+    document.getElementById('openSubmit').addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('submitModal').classList.add('open');
+    });
+    function closeModal() {
+      document.getElementById('submitModal').classList.remove('open');
+      setTimeout(() => {
+        document.getElementById('formView').style.display = 'block';
+        document.getElementById('thankyouView').style.display = 'none';
+      }, 300);
+    }
+    function submitForm() {
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('thankyouView').style.display = 'block';
+    }
+    document.getElementById('submitModal').addEventListener('click', e => {
+      if (e.target === document.getElementById('submitModal')) closeModal();
+    });
   </script>
 
 
